@@ -14,7 +14,8 @@ import {
   rgbToHex,
   hexToRgb,
 } from './protocol.js';
-import { LunaBle, bleSupported, isIOSSafari } from './ble.js';
+import { LunaBle, bleSupported } from './ble.js';
+import { BLUEFY_URL, isIOS, showPlatformSteps } from './platform.js';
 import { MoonPreview } from './preview.js';
 import { ColorWheel } from './color-wheel.js';
 import {
@@ -397,6 +398,9 @@ async function doScan() {
       return;
     }
     toast(e.message || String(e), 'error');
+    if (!bleSupported()) {
+      $('#compat-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   }
 }
 
@@ -576,20 +580,28 @@ function wireControls() {
 
 function showCompatBanner() {
   const banner = $('#compat-banner');
-  if (isIOSSafari()) {
-    banner.hidden = false;
-    banner.innerHTML =
-      '<strong>iPhone / Safari:</strong> Web Bluetooth no está disponible. ' +
-      'Usa el navegador <em>Bluefy</em> en iOS, o empaqueta esta PWA con ' +
-      '<em>Capacitor</em> para una app nativa iOS/Android. Ver README.';
+  banner.hidden = bleSupported();
+  if (banner.hidden) return;
+
+  if (isIOS()) {
+    banner.innerHTML = `
+      <strong>Para controlar tus lunas en iPhone o iPad usa Bluefy.</strong>
+      Safari y Chrome no permiten Bluetooth en iOS. Bluefy es un navegador gratis que sí:
+      <ol class="steps">
+        <li>Instala Bluefy desde el App Store.</li>
+        <li>Copia el enlace de esta app y ábrelo dentro de Bluefy.</li>
+        <li>Pulsa <strong>Añadir luna</strong>.</li>
+      </ol>
+      <div class="share-row">
+        <a class="btn primary small" href="${BLUEFY_URL}" target="_blank" rel="noopener">Descargar Bluefy</a>
+        <button type="button" id="btn-banner-copy" class="btn small">Copiar enlace</button>
+      </div>`;
+    $('#btn-banner-copy').addEventListener('click', copyInstallLink);
     return;
   }
-  if (!bleSupported()) {
-    banner.hidden = false;
-    banner.innerHTML =
-      '<strong>Navegador no compatible</strong> con Web Bluetooth. ' +
-      'Abre esta app en <em>Chrome</em> o <em>Edge</em> (PC o Android), por HTTPS o localhost.';
-  }
+  banner.innerHTML =
+    '<strong>Navegador no compatible</strong> con Web Bluetooth. ' +
+    'Abre esta app en <em>Chrome</em> o <em>Edge</em> (PC o Android), por HTTPS o localhost.';
 }
 
 ble.onStatus = (st, deviceId) => {
@@ -705,7 +717,10 @@ function setupQr() {
 
 function init() {
   applyTheme(localStorage.getItem('rookie_theme') || 'dark');
+  showPlatformSteps();
   showCompatBanner();
+  // Los navegadores iOS con Bluetooth inyectan navigator.bluetooth y podrían hacerlo tarde.
+  window.addEventListener('load', showCompatBanner);
   colorWheel = new ColorWheel({
     wheel: $('#color-wheel'),
     valueBar: $('#color-value'),

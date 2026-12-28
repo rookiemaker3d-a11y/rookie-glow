@@ -8,17 +8,10 @@ import {
   cmdRequestStatus,
   parseStatus,
 } from './protocol.js';
+import { isIOS } from './platform.js';
 
 export function bleSupported() {
   return typeof navigator !== 'undefined' && !!navigator.bluetooth;
-}
-
-export function isIOSSafari() {
-  const ua = navigator.userAgent || '';
-  const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const webkit = /WebKit/.test(ua);
-  const chrome = /CriOS|Chrome/.test(ua);
-  return iOS && webkit && !chrome;
 }
 
 export class LunaBle {
@@ -74,7 +67,11 @@ export class LunaBle {
 
   async requestAndConnect() {
     if (!bleSupported()) {
-      throw new Error('Tu navegador no soporta Web Bluetooth. Usa Chrome o Edge en PC/Android.');
+      throw new Error(
+        isIOS()
+          ? 'Este navegador no permite Bluetooth en iPhone. Abre la app en Bluefy (gratis).'
+          : 'Tu navegador no soporta Web Bluetooth. Usa Chrome o Edge en PC/Android.'
+      );
     }
 
     let device;

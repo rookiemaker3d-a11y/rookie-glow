@@ -1,5 +1,5 @@
 /* Service worker Lunas — cache offline de la shell PWA */
-const CACHE = 'rookie-glow-v11';
+const CACHE = 'rookie-glow-v13';
 const ASSETS = [
   './',
   './index.html',
@@ -9,14 +9,13 @@ const ASSETS = [
   './css/style.css',
   './js/app.js',
   './js/ble.js',
+  './js/platform.js',
   './js/protocol.js',
   './js/preview.js',
   './js/storage.js',
   './js/color-wheel.js',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/qr-install.png',
-  './icons/qr-producto.png',
 ];
 
 self.addEventListener('install', (event) => {

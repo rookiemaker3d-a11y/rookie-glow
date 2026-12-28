@@ -315,6 +315,17 @@ html[data-theme='light'] .hint code {
   margin-bottom: 0.35rem;
 }
 
+.platform-steps {
+  margin-top: 0.85rem;
+  text-align: left;
+}
+.platform-steps a {
+  color: var(--accent);
+}
+.banner a.btn {
+  text-decoration: none;
+}
+
 .target-mode {
   display: grid;
   grid-template-columns: 1fr 1fr;

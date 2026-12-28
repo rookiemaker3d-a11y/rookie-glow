@@ -47,8 +47,25 @@
               <button type="button" id="btn-copy-link" class="btn ghost small">Copiar</button>
               <button type="button" id="btn-download-qr" class="btn ghost small">Descargar QR</button>
             </div>
-            <p class="hint">Menú ⋮ → <strong>Instalar app</strong> · luego <strong>Añadir luna</strong>.</p>
           </div>
+        </div>
+        <div data-platform="android" class="platform-steps">
+          <p class="label">Android (Chrome)</p>
+          <ol class="steps hint">
+            <li>Menú ⋮ → <strong>Instalar app</strong>.</li>
+            <li>Abre la app instalada y pulsa <strong>Añadir luna</strong>.</li>
+          </ol>
+        </div>
+        <div data-platform="ios" class="platform-steps">
+          <p class="label">iPhone / iPad (Safari)</p>
+          <ol class="steps hint">
+            <li>Abre este enlace en <strong>Safari</strong> y toca <strong>Compartir</strong> (cuadro con flecha hacia arriba; en algunos iPhone está dentro del menú de tres puntos).</li>
+            <li>Elige <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>.</li>
+          </ol>
+          <p class="hint">
+            Ese icono abre la app, pero sin Bluetooth. Para controlar las luces abre este mismo enlace en
+            <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Bluefy</a> (gratis).
+          </p>
         </div>
       </section>
 
@@ -167,7 +184,7 @@
     </main>
 
     <footer class="foot">
-      <p>ROOKIE GLOW · Solo Bluetooth LE · iPhone/Safari: Bluefy o Capacitor para BLE.</p>
+      <p>ROOKIE GLOW · Solo Bluetooth LE · Android y PC: Chrome o Edge · iPhone: Bluefy.</p>
     </footer>
 
     <script type="module" src="js/app.js"></script>

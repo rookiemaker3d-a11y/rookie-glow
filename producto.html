@@ -8,6 +8,7 @@
     <title>ROOKIE GLOW — Instalar app</title>
     <link rel="manifest" href="manifest.json" />
     <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
     <link rel="stylesheet" href="css/style.css" />
     <style>
       .product-hero {
@@ -47,6 +48,12 @@
       .steps li {
         margin-bottom: 0.5rem;
       }
+      .platform-steps {
+        padding: 0 1rem;
+      }
+      .platform-steps .steps {
+        margin: 0.4rem 0 1rem;
+      }
       .qr-product {
         display: block;
         margin: 1rem auto 0;
@@ -76,12 +83,28 @@
       </div>
 
       <h3 class="panel-title">Pasos</h3>
-      <ol class="steps">
-        <li>Abre esta página en <strong>Chrome</strong> (Android) por HTTPS.</li>
-        <li>Toca <strong>Instalar app</strong> (o menú ⋮ → Instalar app).</li>
-        <li>Abre la app instalada y pulsa <strong>Buscar ROOKIE</strong>.</li>
-        <li>Elige tu luna <code>ROOKIE-XXXX</code> y controla color y efectos.</li>
-      </ol>
+      <div data-platform="android" class="platform-steps">
+        <p class="label">Android (Chrome)</p>
+        <ol class="steps">
+          <li>Abre esta página en <strong>Chrome</strong> (Android) por HTTPS.</li>
+          <li>Toca <strong>Instalar app</strong> (o menú ⋮ → Instalar app).</li>
+          <li>Abre la app instalada y pulsa <strong>Añadir luna</strong>.</li>
+          <li>Elige tu luna <code>ROOKIE-XXXX</code> y controla color y efectos.</li>
+        </ol>
+      </div>
+      <div data-platform="ios" class="platform-steps">
+        <p class="label">iPhone / iPad: controlar las luces</p>
+        <ol class="steps">
+          <li>Instala el navegador gratis <a href="https://apps.apple.com/app/bluefy-web-ble-browser/id1492822055" target="_blank" rel="noopener">Bluefy</a> (Safari y Chrome no permiten Bluetooth en iOS).</li>
+          <li>Copia el enlace de abajo y ábrelo dentro de Bluefy.</li>
+          <li>Toca <strong>Abrir app</strong>, pulsa <strong>Añadir luna</strong> y elige <code>ROOKIE-XXXX</code>.</li>
+        </ol>
+        <p class="label">iPhone / iPad: icono en la pantalla de inicio</p>
+        <ol class="steps">
+          <li>Abre esta página en <strong>Safari</strong> y toca <strong>Compartir</strong> (cuadro con flecha hacia arriba; en algunos iPhone está dentro del menú de tres puntos).</li>
+          <li>Elige <strong>Añadir a pantalla de inicio</strong> → <strong>Añadir</strong>. Ese icono abre la app, pero sin Bluetooth.</li>
+        </ol>
+      </div>
 
       <p class="hint url-hint" id="product-url">—</p>
       <img
@@ -103,6 +126,10 @@
       <p>ROOKIE GLOW · Web Bluetooth requiere HTTPS · No uses la red Wi‑Fi del ESP solo para la app.</p>
     </footer>
 
+    <script type="module">
+      import { showPlatformSteps } from './js/platform.js';
+      showPlatformSteps();
+    </script>
     <script>
       const urlEl = document.getElementById('product-url');
       const qrImg = document.getElementById('qr-product');
@@ -182,6 +209,12 @@
           /* ignore */
         }
       });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
